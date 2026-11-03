@@ -65,7 +65,7 @@ def refine_transcript(job, video, transcript, plan):
             return saved
     from .render import mono_filter
     from faster_whisper import WhisperModel
-    model = WhisperModel('small.en', device='cpu', compute_type='int8', cpu_threads=6, download_root=str(MODELS))
+    model = WhisperModel('small.en', device='cpu', compute_type='int8', cpu_threads=6, download_root=str(MODELS), local_files_only=True)
     recovered = []; excerpts = []
     for i, (start, end) in enumerate(windows):
         status(job, 'Checking sermon audio', f'Checking speech excerpt {i+1} of {len(windows)} with local speech recognition')
@@ -136,15 +136,16 @@ def transcribe(job, video):
         command([BIN/'ffmpeg','-y','-i',video,'-vn','-af',mono,'-ac','1','-ar','16000',audio],job,'speech-audio')
         status(job,'Transcribing','Loading the local speech model',percent=0)
         from faster_whisper import WhisperModel
-        model=WhisperModel('small.en',device='cpu',compute_type='int8',cpu_threads=6,download_root=str(MODELS))
+        model=WhisperModel('small.en',device='cpu',compute_type='int8',cpu_threads=6,download_root=str(MODELS),local_files_only=True)
+        status(job,'Transcribing','Model loaded; detecting speech in the recording',percent=None)
         stream, info=model.transcribe(str(audio),language='en',beam_size=3,vad_filter=True,word_timestamps=True,
             initial_prompt='Christ Church Southampton. Bible reading, sermon, scripture, chapter, verses. Let us pray.')
         segments=[]
         for s in stream:
             segments.append({'start':s.start,'end':s.end,'text':s.text.strip(),
                 'words':[{'start':w.start,'end':w.end,'word':w.word} for w in (s.words or [])]})
+            status(job,'Transcribing',f'Processed up to {int(s.end)//60} minutes; local speech recognition',percent=min(99.9,s.end/duration*100))
             if len(segments)%5==0:
-                status(job,'Transcribing',f'Processed up to {int(s.end)//60} minutes; local speech recognition',percent=min(99.9,s.end/duration*100))
                 write_json(job/'transcript.partial.json',{'segments':segments})
         result={'method':'local-whisper-small.en','segments':segments}
     result['segments']=split_gaps(result['segments'])

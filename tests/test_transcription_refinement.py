@@ -2,7 +2,7 @@ import unittest
 import tempfile
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import patch, Mock
 from ccs.transcribe import refinement_windows, merge_refinement, split_gaps, refine_transcript
 
 
@@ -67,12 +67,13 @@ class TranscriptionRefinement(unittest.TestCase):
         word = SimpleNamespace(start=2, end=3, word=' Our reading')
         segment = SimpleNamespace(start=2, end=3, text=' Our reading', words=[word])
         model = SimpleNamespace(transcribe=lambda *args, **kwargs: (iter([segment]), None))
-        fake_module = SimpleNamespace(WhisperModel=lambda *args, **kwargs: model)
+        fake_module = SimpleNamespace(WhisperModel=Mock(return_value=model))
         with tempfile.TemporaryDirectory() as directory:
             job = Path(directory); video = job/'source.mp4'; video.write_bytes(b'synthetic source')
             original = job/'transcript.json'; original.write_text('original cached transcript', encoding='utf-8')
             with patch.dict('sys.modules', {'faster_whisper': fake_module}), patch('ccs.render.mono_filter', return_value='pan=mono|c0=c0'), patch('ccs.transcribe.command') as command, patch('ccs.transcribe.status'):
                 result = refine_transcript(job, video, transcript, plan)
+                self.assertTrue(fake_module.WhisperModel.call_args.kwargs['local_files_only'])
                 self.assertEqual(result['segments'][0]['start'], 72)
                 self.assertEqual(result['verified_windows'], [[70.0, 220.0]])
                 self.assertEqual(refine_transcript(job, video, transcript, plan), result)

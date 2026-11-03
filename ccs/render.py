@@ -19,6 +19,9 @@ def card(job, plan, width, height):
     img=Image.new('RGB',(width,height),'#101e2b'); draw=ImageDraw.Draw(img)
     def font(size,bold=False):
         candidate = (Path(os.environ.get('WINDIR', 'C:/Windows'))/'Fonts'/('arialbd.ttf' if bold else 'arial.ttf')) if os.name == 'nt' else Path('/usr/share/fonts/truetype/dejavu/DejaVuSans'+('-Bold' if bold else '')+'.ttf')
+        if os.name != 'nt' and not candidate.is_file():
+            family = 'sans-serif:style=Bold' if bold else 'sans-serif'
+            candidate = Path(subprocess.check_output(['fc-match', '-f', '%{file}', family], text=True).strip())
         return ImageFont.truetype(str(candidate),max(12,int(size)))
     scale=width/1280
     if LOGO.is_file():

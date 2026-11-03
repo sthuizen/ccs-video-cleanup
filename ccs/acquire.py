@@ -43,10 +43,13 @@ def available_resolutions(source, cookies=None):
         info=read_json(cached)
         cached_height=info.get('height')
     else:
-        args=downloader()+['--no-playlist','--skip-download','--dump-single-json','--js-runtimes','deno']
+        args=downloader()+['--force-ipv4','--socket-timeout','20','--retries','1','--extractor-retries','1','--no-playlist','--skip-download','--dump-single-json','--js-runtimes','deno']
         if cookies: args+=['--cookies-from-browser',cookies]
         args+=[source]
-        result=subprocess.run([str(x) for x in args],capture_output=True,text=True,timeout=120)
+        try:
+            result=subprocess.run([str(x) for x in args],capture_output=True,text=True,timeout=120)
+        except subprocess.TimeoutExpired as exc:
+            raise ValueError('YouTube took too long to respond while checking resolutions. Check your connection and Download access, then try again.') from exc
         if result.returncode: raise ValueError('Could not check video resolutions. Check the URL and Download access, then try again.')
         info=json.loads(result.stdout);cached_height=None
     heights=sorted({int(f['height']) for f in info.get('formats',[]) if f.get('height') and f.get('vcodec') not in (None,'none') and not f.get('has_drm')},reverse=True)
@@ -66,7 +69,7 @@ def acquire(job, source, cookies=None, video_height=None):
     # Prefer the highest allowed resolution, then video/audio bitrate.
     launcher=os.environ.get('CCS_WINDOWS_LAUNCHER')
     prefix=[sys.executable,launcher,'--module','yt_dlp'] if launcher else [YTDLP]
-    args=prefix+['--no-playlist','--newline','--sleep-requests','1','--js-runtimes','deno','--write-info-json','--write-subs','--write-auto-subs','--sub-langs','en.*','--sub-format','json3','--merge-output-format','mp4','--remux-video','mp4','-f',(f'bv[height<={video_height}]+ba/b[height<={video_height}]' if video_height else 'bv+ba/b'),'-S','height,vbr,abr','--format-sort-force','-o',job/'source.%(ext)s']
+    args=prefix+['--force-ipv4','--socket-timeout','20','--no-playlist','--newline','--sleep-requests','1','--js-runtimes','deno','--write-info-json','--write-subs','--write-auto-subs','--sub-langs','en.*','--sub-format','json3','--merge-output-format','mp4','--remux-video','mp4','-f',(f'bv[height<={video_height}]+ba/b[height<={video_height}]' if video_height else 'bv+ba/b'),'-S','height,vbr,abr','--format-sort-force','-o',job/'source.%(ext)s']
     if cookies: args.extend(['--cookies-from-browser',cookies])
     # Caption failure must not prevent the media download (YouTube often rate-limits captions).
     try: command(args+[source],job,'download')
