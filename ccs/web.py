@@ -79,6 +79,9 @@ class Handler(BaseHTTPRequestHandler):
                     row['can_delete']=library.finished(j) and not row['audio_busy']
                     row['preview_version']=(j/'finished.mp4').stat().st_mtime_ns if row['preview'] else None
                     row['status']=snapshot(j,row['status'],row['plan'])
+                    if row['status']['active'] and not row['audio_busy']:
+                        row['status'].update(stage='Interrupted', active=False, percent=None, eta_seconds=None,
+                            detail='The previous task stopped before it finished. Your saved files are intact. Choose the current step to continue.')
                     result.append(row)
             return self.reply(result)
         if url.path=='/': path=ROOT/'ccs/index.html'
@@ -165,6 +168,7 @@ class Handler(BaseHTTPRequestHandler):
                     data['outputs']=exports.destinations(data.get('outputs'))
                 elif not 0<=float(plan['start'])<float(plan['end'])<=float(plan['duration']): raise ValueError('Choose cut points inside the source video.')
                 plan['confirmed']=self.path=='/api/render'
+                plan['reviewed']=True
                 if busy() or LOCK.locked(): raise ValueError('Another video is processing.')
                 if self.path=='/api/render':
                     audio_review.tested_choice(job,plan,data.get('audio_revision'),data.get('audio_trial'))

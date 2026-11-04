@@ -43,7 +43,12 @@ For migration from the project installation, follow the [service-switching instr
 
 `main` holds current source and documentation. Tags preserve published source snapshots; Releases preserve original installers and checksum files. Do not overwrite an existing release installer with a rebuild under the same filename. Bump the version, test it, update `docs/versions.json` and attach new validation evidence. Keep a clone plus downloaded release assets for an independent offline archive: `git clone` alone does not download installer attachments.
 
-Grant repository access only to intended collaborators. [GitHub's visibility documentation](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility) explains the consequences of making a repository public. Resolve source/branding rights and the legacy bundle's outstanding obligations before considering such a change; see [RIGHTS.md](../RIGHTS.md).
+The source repository is currently public. Keep job media, transcripts, cookies,
+credentials, model caches and local environments excluded; use a separate private backup
+for those files. Published release assets are separately accessible. Drafts remain
+maintainer-only. Visibility does not assign additional rights: see [RIGHTS.md](../RIGHTS.md).
+Current source/release differences and remaining work are in [current state](CURRENT_STATE.md)
+and [next actions](NEXT_ACTIONS.md).
 
 ## Windows data and recovery
 

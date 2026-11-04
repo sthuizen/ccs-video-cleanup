@@ -49,6 +49,13 @@ class WebServer(unittest.TestCase):
                 request=urllib.request.Request(url+'/api/selection',data=b'{"id":"../outside"}',headers={'Content-Type':'application/json','X-CCS-Request':'1'})
                 with self.assertRaises(urllib.error.HTTPError):urllib.request.urlopen(request)
                 with urllib.request.urlopen(url+'/logo.png') as response:self.assertEqual(response.read(),logo.read_bytes())
+                saved=data/'jobs'/'saved'/'status.json'
+                write_json(saved,{'stage':'Rendering','started_at':time.time()-120,'updated':time.time()-100,'percent':50})
+                with urllib.request.urlopen(url+'/api/jobs') as response:jobs=json.load(response)
+                self.assertEqual(jobs[0]['status']['stage'],'Interrupted')
+                self.assertFalse(jobs[0]['status']['active'])
+                self.assertIsNone(jobs[0]['status']['eta_seconds'])
+                self.assertEqual(read_json(saved)['stage'],'Rendering','Reading status must not alter saved job evidence')
                 request=urllib.request.Request(url+'/api/shutdown',data=b'{"instance":"test-instance"}',headers={'Content-Type':'application/json','X-CCS-Request':'1'})
                 with self.assertRaises(urllib.error.HTTPError) as failure:urllib.request.urlopen(request)
                 self.assertEqual(failure.exception.code,400)

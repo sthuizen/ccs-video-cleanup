@@ -4,7 +4,7 @@
 
 ## Get the source
 
-Sign into GitHub with access to the private repository, then:
+Clone the current source repository:
 
 ```bash
 git clone https://github.com/sthuizen/ccs-video-cleanup.git
@@ -48,6 +48,7 @@ deno run --allow-read tests/preview_display.js
 deno run --allow-read tests/progress_display.js
 deno run --allow-read tests/review_precision.js
 deno run --allow-read tests/audio_workflow.js
+deno run --allow-read tests/audio_request_transition.js
 deno run --allow-read tests/service_selection.js
 deno run --allow-read tests/resolution_selection.js
 deno run --allow-read tests/library_controls.js
@@ -72,7 +73,7 @@ Install the candidate through APT in each intended target distro, then run setup
 
 The archived 1.1 evidence used proot Ubuntu 24.04/Python 3.12 and Debian 13/Python 3.13 with a shared host kernel. A future desktop release should additionally test menu launch, login startup and service lifecycle on actual target desktops. Record what was and was not tested honestly.
 
-Before publishing a new private release:
+Before publishing a new release:
 
 1. Run appropriate Python/browser checks and target-install tests.
 2. Review staged files. No videos, job evidence, cookies, credentials, logo, models or environments belong in Git.
@@ -80,14 +81,22 @@ Before publishing a new private release:
 4. Commit and tag the tested source. Create a draft GitHub Release, attach the installer/checksum/validation and verify uploads before publishing.
 5. Download/check the new attachment or compare GitHub's asset SHA-256 digest with the local file. Retain earlier releases; do not replace historical installer bytes.
 
-[GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) associate binary attachments with Git tags and also provide source archives. Keep the repository private. No release process here grants public distribution rights to the application or archived bundled components.
+[GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) associate binary attachments with Git tags and also provide source archives. Current repository visibility is public; a release process does not assign additional application, branding or component rights. See RIGHTS.md.
 
 ## Windows development
 
-The [Windows builder and guide](../packaging/windows/README.md) explain the Linux NSIS build. The embedded runtime and pip wheel have pinned SHA-256 values; Python dependencies use Windows x64 hash locks. Download the authorized raw logo from the private Windows release and supply it locally because the raw branding file is excluded from Git. Keep VM images, installers, models and lab credentials under ignored `.tools`/`dist` folders.
+The [Windows builder and guide](../packaging/windows/README.md) explain the Linux NSIS build. The embedded runtime and pip wheel have pinned SHA-256 values; Python dependencies use Windows x64 hash locks. Download the authorized raw logo from the preserved church-use Windows release and supply it locally because the raw branding file is excluded from Git. Keep VM images, installers, models and lab credentials under ignored `.tools`/`dist` folders.
 
 Run source regression tests on Linux, then use actual Windows for native import, OCR, offline speech inference and FFmpeg rendering. `packaging/windows/verify.py` runs via the installed launcher with `--module windows.verify` and `CCS_TEST_SPEECH` pointing to a synthetic English WAV. It checks a path containing spaces and non-ASCII characters, the opposed-stereo case, absence of player chapters, logo/health endpoints, repeated setup, duplicate launch and refusal to shut down during processing. Follow this with the Python suite and Deno UI checks, plus actual installer update/uninstall/reinstall and shortcut tests. A successful Linux build alone is insufficient.
 
-No Windows VM or evaluation OS is distributed. Source tags, installer/checksum assets and sanitized test reports belong together in the private release. Do not claim Authenticode signing unless a real trusted certificate was used.
+No Windows VM or evaluation OS is distributed. Source tags, installer/checksum assets and sanitized test reports belong together in the release. Do not claim Authenticode signing unless a real trusted certificate was used.
 
 Version 1.4.1 builders include the platform PDF guides, so first run `tools/build_user_guides.py` after updating the screenshot fixtures. New UI checks also cover `audio_workflow`, `service_selection`, `resolution_selection`, `library_controls` and `export_choices`. Windows tray feedback uses `/api/tray`; the server starts its native WinForms tray in a kill-on-close Windows job object. Linux packaged tray is a separate GTK user unit. See the 1.4.1 validation record for actual tested scope.
+
+## Source sync - 4 November 2026
+
+The four-stage interface is ahead of packaged releases. Run all ten Deno harnesses,
+including the request-transition test above, plus the Python suite. Source validation
+passed80 Python tests and ten Deno scripts; see [verification](validation/source-2026-11-04.md).
+No installer was rebuilt or released. Follow [next actions](NEXT_ACTIONS.md) before
+packaging this newer interface; do not overwrite the existing1.4.1 draft artifacts.

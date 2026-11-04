@@ -23,6 +23,19 @@ flowchart TD
 
 `ccs/cli.py` coordinates the pipeline. `acquire.py` handles yt-dlp, source paths and job IDs. `transcribe.py` selects usable English captions or CPU faster-whisper, with channel analysis before mono conversion, and checks bounded audio excerpts when caption evidence is deficient. `ocr.py` reads relevant slide evidence. `analyze.py` combines transcript/slide evidence and Bible matching. `audio.py` prepares and caches phase-safe enhanced audio; `audio_setup.py` verifies its independently downloaded native tool. `render.py` builds the card, cuts/stabilizes media, retains section metadata and validates outputs. `web.py` serves the interface in `index.html`; `common.py` supplies paths, JSON/status writing, commands and the shared processing lock.
 
+## Desktop review and creation state
+
+The diagram above is the processing/CLI path. The current desktop source adds four
+operator stages: Choose service, Check clip, Choose audio, Create & download. The
+`plan.reviewed` flag records submission of clip details; automatic analysis alone does
+not count as human review. Unsaved edits gate later navigation. Audio selection opens
+export confirmation; the final Create action calls rendering with the tested choice.
+Optional tuning stays inside audio selection. See [interface state rules](INTERFACE_FLOW.md).
+
+`/api/jobs` projects a previously active saved status as Interrupted when no in-process
+or cross-process worker lock is held. This is a response-only projection: reading status
+does not rewrite the saved evidence or restart processing. Files and caches remain.
+
 ## AI and deterministic work
 
 The speech/OCR models run locally. Passage matching against the World English Bible and evidence rules are code, not a cloud language model. Current Linux speech enhancement uses the verified native DeepFilterNet3 tool with a 20 dB suppression cap, followed by gentle FFmpeg filtering and a soft expander limited to 6 dB attenuation. FFmpeg-only cleanup is used when the tool is absent; the selected method is explicit in the job settings. One playback gain targets -20 LUFS, with an 18 dB gain cap and a -2 dBFS lookahead peak limiter whose automatic makeup is disabled. Dynamic upward normalization, presence boost and general compression are omitted. AAC encoding can alter peaks, so final validation measures integrated loudness/true peak and rejects a peak above -0.5 dBTP. Stabilization uses a modest 3% zoom. See [audio evidence and limitations](AUDIO_RESEARCH.md); speech-like audience sound and room reflections can remain.

@@ -4,7 +4,7 @@ This folder builds a Windows 10/11 x64 installer on Linux using NSIS. The applic
 
 ## Church operator instructions
 
-Download the Windows `setup.exe` from the private repository release and run it. The wizard installs for the signed-in user, creates a desktop shortcut and adds **Christ Church Video Cleanup** to the Start menu. Open that shortcut. First launch displays a browser setup page with progress and retry controls. Keep the computer awake and online until the app opens.
+Download the Windows `setup.exe` from the repository release and run it. The wizard installs for the signed-in user, creates a desktop shortcut and adds **Christ Church Video Cleanup** to the Start menu. Open that shortcut. First launch displays a browser setup page with progress and retry controls. Keep the computer awake and online until the app opens.
 
 Use a 64-bit Intel/AMD Windows PC. ARM and 32-bit Windows are not supported by this installer. A modern CPU, 8 GB RAM and several GB free for tools/models are recommended; video jobs need additional space. Setup may take several minutes depending on internet speed. Processing time depends on the recording and CPU. If native AI libraries need Microsoft's Visual C++ components, setup downloads the official installer, checks its Microsoft signature and asks Windows to install it. Approve the Windows administrator prompt, or ask your computer administrator to help. This is a one-time system prerequisite; the app itself installs for the current user.
 
@@ -43,11 +43,11 @@ FFmpeg is downloaded directly from a named upstream BtbN build and verified agai
 
 Microsoft's runtime is also downloaded directly and signature-checked, rather than redistributed inside the installer. See [Microsoft's download and runtime guidance](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist).
 
-The logo is included for the church's requested use. This does not grant unrelated public redistribution rights. Keep the repository private and see [application rights](../../RIGHTS.md). Windows evaluation images and VM disks are testing tools, not application release attachments.
+The logo is included for the church's requested use. This does not grant unrelated public redistribution rights. Repository visibility does not expand those permissions; see [application rights](../../RIGHTS.md). Windows evaluation images and VM disks are testing tools, not application release attachments.
 
 ## Build on Linux
 
-Requires Python with Pillow and an NSIS compiler. The raw logo remains outside Git; download the church-use `church-logo.png` asset from the private Windows release and place it at `assets/church-logo.png` (or pass its path with `--logo`):
+Requires Python with Pillow and an NSIS compiler. The raw logo remains outside Git; download the church-use `church-logo.png` asset from the preserved church-use Windows release and place it at `assets/church-logo.png` (or pass its path with `--logo`):
 
 ```bash
 python3 packaging/windows/build.py --logo assets/church-logo.png

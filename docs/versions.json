@@ -117,5 +117,14 @@
       "status": "draft candidate; native Windows validation pending"
     }
   ],
-  "updated_date": "2026-10-12"
+  "updated_date": "2026-11-04",
+  "current_source": {
+    "branch": "main",
+    "status": "unreleased source; existing installers unchanged",
+    "summary": "Four-stage interface, explicit creation, human review and interrupted-status projection",
+    "validation": "docs/validation/source-2026-11-04.json",
+    "recommended_installer": "1.4.0",
+    "existing_candidate": "1.4.1 draft; native Windows validation pending",
+    "repository_visibility": "public"
+  }
 }

@@ -2,11 +2,11 @@
 
 Prepare a full church-service recording into a sermon video and/or podcast audio: video adds a five-second introduction before the selected Bible reading and sermon; podcast audio starts directly with the clip, with cleaned mono audio and optional camera stabilization. A local browser interface lets you review the date, passage, title and cut points before creating the finished video.
 
-**Choose the installer for your computer:** [Windows 10/11](https://github.com/sthuizen/ccs-video-cleanup/releases/tag/v1.4.0) or [Ubuntu/Debian](https://github.com/sthuizen/ccs-video-cleanup/releases/tag/v1.4.0). This private repository preserves earlier versions too. Version 1.0.0 is a legacy archive.
+**Choose the installer for your computer:** [Windows 10/11](https://github.com/sthuizen/ccs-video-cleanup/releases/tag/v1.4.0) or [Ubuntu/Debian](https://github.com/sthuizen/ccs-video-cleanup/releases/tag/v1.4.0). This repository preserves earlier versions too. Version 1.0.0 is a legacy archive.
 
 ## Install on Windows 10 or 11
 
-1. Sign into GitHub with access to this private repository. Download `ccs-video-cleanup_1.4.0_windows_x64_setup.exe` and its `.exe.sha256` checksum from the [Windows release](https://github.com/sthuizen/ccs-video-cleanup/releases/tag/v1.4.0).
+1. Download `ccs-video-cleanup_1.4.0_windows_x64_setup.exe` and its `.exe.sha256` checksum from the [Windows release](https://github.com/sthuizen/ccs-video-cleanup/releases/tag/v1.4.0).
 2. To check the download, run `Get-FileHash .\ccs-video-cleanup_1.4.0_windows_x64_setup.exe -Algorithm SHA256` in PowerShell and compare it with the checksum file. Run the installer and follow the wizard. It installs for your user account and creates a branded desktop and Start menu shortcut.
 3. Open **Christ Church Video Cleanup**. Keep the PC online and awake during the first setup. The browser shows progress and retry controls; no Python installation or AI account is needed. Approve the Microsoft C++ prerequisite prompt if it appears.
 4. When the app opens, follow **Prepare a sermon** below.
@@ -17,7 +17,7 @@ The church logo is included for the church's requested use. This installer suppo
 
 Validated targets are **Ubuntu 24.04 LTS and Debian 13, amd64/x86-64**. Other distributions, release versions and ARM systems require separate validation. Ubuntu needs its `universe` repository enabled.
 
-1. Sign in to GitHub with access to this repository. Open the [recommended release](https://github.com/sthuizen/ccs-video-cleanup/releases/tag/v1.4.0) and download the `.deb` and its `.deb.sha256` file into the same folder.
+1. Open the [recommended release](https://github.com/sthuizen/ccs-video-cleanup/releases/tag/v1.4.0) and download the `.deb` and its `.deb.sha256` file into the same folder.
 2. Open a terminal in that folder and run:
 
    ```bash
@@ -31,16 +31,26 @@ Validated targets are **Ubuntu 24.04 LTS and Debian 13, amd64/x86-64**. Other di
 
 The package uses APT for standard dependencies. Specialist AI packages, the YouTube downloader, Deno and the speech model are downloaded separately into your own user account. The church logo is excluded; an intro uses the church name as text unless you supply an authorized logo. See the [complete installation, migration and removal instructions](packaging/README.md).
 
+## Current source and handover
+
+The four-stage interface below is the current `main` source and is newer than the
+published installers. Source regression checks passed: **80 Python tests and 10 Deno
+browser harnesses**. See [current state](docs/CURRENT_STATE.md),
+[next actions](docs/NEXT_ACTIONS.md), [interface flow](docs/INTERFACE_FLOW.md) and
+[4 November verification](docs/validation/source-2026-11-04.md).
+Version 1.4.0 remains the recommended tested installer; the existing 1.4.1 startup-control
+candidate remains an unpublished draft. This source sync does not rebuild or promote it.
+
 ## Prepare a sermon
 
-1. Paste the completed service's YouTube URL. Check the available resolutions, leave the highest selected or choose a lower one, then choose **Prepare sermon**.
-2. Leave the computer running while it downloads and analyzes the recording. Closing the browser does not cancel processing.
-3. If the app asks for details, play around the suggested cut points and supply the missing date, passage, title or timestamps. Unusual services can require manual correction; the interface is designed for that.
-4. Choose **YouTube · video**, **Spotify · podcast audio**, or both under **Where will you share this sermon?** YouTube is the default.
-5. Choose **Save details and make audio tests**. Listen to **Natural voice**, **Balanced cleanup** and **Stronger cleanup**, each with quiet and louder speech. Choose and create your selected exports, or choose **Choose and tweak audio** to adjust and retest. **Reset to chosen preset** restores its original settings.
-6. Step **5. Export** provides the finished downloads. Check the intro, beginning and ending of the YouTube MP4. The Spotify MP3 uses the same tested conditioning, 48 kHz/128 kbps mono, without the video intro silence. Upload the files manually to the appropriate platform.
+The current source interface follows four stages. Published installer guides may show earlier button labels.
 
-The pinned step bar shows completed and pending steps, current task and measured progress. It remains at the top while scrolling. Fresh launch starts with no saved service selected; use **Prepared services** to reopen a saved job. Delete controls are collapsed by default and require two-stage confirmation.
+1. **Choose service.** Use **New service** to paste the completed service’s YouTube URL, check resolutions and choose **Download and find the sermon**. Use **Open saved service** to return to an existing job.
+2. **Check clip.** Play near the proposed reading and ending, check the cut points, date (DD/MM/YYYY), Bible passage and intro title, then choose **Confirm details and continue to audio**.
+3. **Choose audio.** Listen to quiet and louder speech in **Balanced cleanup** (Default), **Natural voice** and **Stronger cleanup**. Continue with your preferred version. **Adjust this version** opens optional controls within this stage; recreate and listen to a test before continuing with an adjustment.
+4. **Create & download.** Check the chosen audio, select video for YouTube, audio for Spotify, or both, then choose **Create**. When processing finishes, preview and download the finished files. Upload them manually to the appropriate platform.
+
+The pinned navigation shows your current stage and which stages are available. Only one stage is shown at a time; use the navigation or Back buttons to revisit it. The stage heading explains the next action. Polling preserves unsaved controls and does not pull you back from a stage you are exploring. Saved-service management stays inside **Choose service → Open saved service → Manage storage**. Delete controls require two-stage confirmation. See [interface flow](docs/INTERFACE_FLOW.md) for the interaction rules.
 
 Both desktop packages include a system tray icon. Closing the browser keeps processing running. Open the tray menu to inspect progress, reopen the app or choose **Quit and stop services**. Quitting active desktop work asks first. Windows may keep the icon in the hidden-icons overflow. Linux needs a desktop tray host and user systemd for the packaged tray.
 
@@ -75,14 +85,16 @@ Version 1.4.0 adds guided audio comparisons and tuning, resolution selection, sa
 
 | Version | Status | Packaging |
 |---|---|---|
-| [1.4.0](https://github.com/sthuizen/ccs-video-cleanup/releases/tag/v1.4.0) | Current Linux and Windows | Audio review/tuning, tray, storage controls, YouTube and Spotify exports |
+| `main` | Current source, unreleased | Four-stage workflow and explicit creation; see source verification above |
+| 1.4.1 | Draft candidate; native Windows checks pending | Optional login startup; published installers unchanged |
+| [1.4.0](https://github.com/sthuizen/ccs-video-cleanup/releases/tag/v1.4.0) | Recommended tested Linux and Windows | Audio review/tuning, tray, storage controls, YouTube and Spotify exports |
 | [1.3.0](https://github.com/sthuizen/ccs-video-cleanup/releases/tag/v1.3.0) | Previous Linux and Windows | Approved hall audio; improved detection; player labels disabled |
 | [1.2.0](https://github.com/sthuizen/ccs-video-cleanup/releases/tag/v1.2.0) | Windows edition | Branded x64 installer; automatic user setup |
 | [1.1.0](https://github.com/sthuizen/ccs-video-cleanup/releases/tag/v1.1.0) | Previous Ubuntu/Debian release | Small application-only `.deb`; APT libraries and user setup |
-| [1.0.0](https://github.com/sthuizen/ccs-video-cleanup/releases/tag/v1.0.0) | Legacy private archive | Large bundled runtime; redistribution audit unfinished |
+| [1.0.0](https://github.com/sthuizen/ccs-video-cleanup/releases/tag/v1.0.0) | Legacy archive; redistribution review unfinished | Large bundled runtime; redistribution audit unfinished |
 
 Version 1.2.0 was tested in actual Windows 10/11 KVM guests, including real OCR, offline speech inference, synthetic media rendering, 23 Python tests, four browser-interface checks and installation/update/uninstall data retention. See the [Windows validation record](docs/validation/v1.2.0.md) and [reproduction guide](docs/WINDOWS_TESTING.md) for exact scope and network limits.
 
 Version 1.1.0 passed all 19 Python tests, a synthetic media render, real OCR, offline speech-model loading, repeat setup and web/API checks in isolated Ubuntu 24.04 and Debian 13 userspaces. Those tests shared the host kernel; graphical desktop login/autostart was not exercised. The [validation record](docs/validation/v1.1.0.json) identifies the exact tested installer. [Artifact checksums and byte sizes](docs/versions.json) distinguish original installers from future rebuilds.
 
-Source code and documentation are tracked in Git. Installer binaries are release attachments. Service recordings, transcripts, cookies, user environments and models are excluded from the source repository. This is a private application archive; no new open-source licence has been assigned. Read [RIGHTS.md](RIGHTS.md) before sharing or changing repository visibility.
+Source code and documentation are tracked in Git. Installer binaries are release attachments. Service recordings, transcripts, cookies, user environments and models are excluded from the source repository. GitHub currently reports this source repository as public. No new open-source licence or branding permission is assigned by that visibility. Read [RIGHTS.md](RIGHTS.md) for the retained component and church-use restrictions. Draft releases still require maintainer access.

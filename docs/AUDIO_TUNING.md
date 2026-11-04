@@ -40,15 +40,29 @@ These caps bound model suppression; they are not promises of an equivalent measu
 
 ## The listening flow
 
-1. Prepare the service. The desktop interface finishes download and analysis, proposes the cut, and makes audio tests. It waits for the operator before rendering the full video, including when metadata evidence is strong. The CLI retains its existing automated workflow.
-2. Check the cut and intro fields. Missing titles/dates/passages can remain blank during audio testing; complete them before rendering.
-3. Listen to the quiet and louder excerpts in **Natural voice**, **Balanced cleanup** and **Stronger cleanup**. Only one media player plays at a time. An expandable original reference has gain/peak protection but no noise removal.
-4. Each preset has **Choose and create video**, which starts the full render with its tested settings, and **Choose and tweak audio**, which loads its settings and opens the tuning controls. Change one control at a time and recreate the test. The three presets stay in the listening step. **Your adjustment** appears inside the separate tuning step, with **Use this adjustment and create video** and **Reset to chosen preset**. Reset restores the original chosen preset, including after repeated test revisions; it requires a fresh test before an older adjusted preview can be applied. Choosing that adjusted test is required before applying its settings.
-5. Use the creation action on the preset or your adjusted test. The full selected clip uses the tested controls; existing stabilized video can be reused when only audio changes. The ordinary intro, complete decoding, duration, mono, loudness and peak validation still follow.
+This describes current source, newer than the published installer/PDF screenshots.
 
-Each candidate uses one gain measured on its combined quiet/louder samples; it does not independently inflate the quiet sample. The same volume target is used for the initial presets and reference. This reduces loudness bias, though it is not perfect perceptual level matching. A deliberately changed listening-volume target remains audible in custom previews. The final full-length measurement can yield a different overall gain, and the app explains this.
+1. In **Choose service**, prepare a new recording or open a saved job. The CLI retains
+   its automated workflow; the desktop interface requires the operator's decisions.
+2. In **Check clip**, inspect cut points and intro fields, then choose **Confirm details
+   and continue to audio**. Step3 opens immediately with a loading indicator. Old sample
+   cards are hidden until regeneration completes; failed requests return to clip review.
+3. In **Choose audio**, listen to quiet and louder speech in **Balanced cleanup (Default)**,
+   **Natural voice** and **Stronger cleanup**. The original reference is expandable.
+4. Choose **Continue with** to proceed, or **Adjust this version** for optional controls
+   within step3. Recreate and listen after changes. **Reset to chosen preset** restores
+   the original preset; an untested adjustment cannot be used.
+5. In **Create & download**, confirm the selected audio and choose video, podcast or both.
+   Only the separate **Create** action starts exports. Preview and download when ready.
 
-A persistent five-step bar shows Service, Clip & intro, Listen, Tweak and Video, with completed, ready and pending states. Click an available step to open and focus its section. Other sections collapse. Choosing a preset to tweak opens the controls; finishing a new adjusted test brings its players into view; starting and finishing the video opens the final check/download section. Progress polling preserves the step you are exploring. Sample selection, original reference, detailed control guidance and processing evidence remain expandable.
+Each candidate uses one gain measured on its combined quiet/louder samples, not separate
+upward normalization of quiet speech. Full-length measurement can give a different
+playback gain; the app explains this. Existing stabilized video is reusable when only
+audio changes and the other cache conditions match.
+
+The pinned four-stage navigation keeps only the selected stage visible. Optional tuning
+belongs to step3. Polling preserves unsaved controls and the explored stage; clip edits
+must be confirmed before later creation. See [interface flow](INTERFACE_FLOW.md).
 
 ## Choosing sample passages
 

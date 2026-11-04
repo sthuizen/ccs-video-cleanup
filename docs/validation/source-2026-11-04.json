@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-04",
+  "scope": "Current source regression verification before GitHub sync; not installer/platform certification",
+  "python": {
+    "command": ".venv/bin/python -m unittest discover -s tests -v",
+    "tests": 80,
+    "passed": true,
+    "duration_seconds": 10.19
+  },
+  "deno": {
+    "passed": true,
+    "harnesses": [
+      "download_access",
+      "preview_display",
+      "progress_display",
+      "review_precision",
+      "audio_workflow",
+      "audio_request_transition",
+      "service_selection",
+      "resolution_selection",
+      "library_controls",
+      "export_choices"
+    ],
+    "command_template": ".tools/bin/deno run --allow-read tests/NAME.js"
+  },
+  "source_sha256": {
+    "ccs/audio-review.js": "7c211ae9588625895493a45cd885c2aa62af34233436c38a7b715ae4c4da9e27",
+    "ccs/index.html": "ce75e88461a163c9b63633157220a86d1822fe7c5d980dbabb2b2900ece4414e",
+    "ccs/web.py": "72f57e47058f3595e8d44c23aa0ed974c96bf90d68781d32ebc49f548dad52d4",
+    "tests/audio_workflow.js": "f60577361ee51792899d55f53fd0312ac191300837e83a5bf7508a8ee28ea947",
+    "tests/audio_request_transition.js": "4519a1c4563287570c265bc30ce8acf6a22a24badd48e3a908a5ea3e6eacf4a9",
+    "tests/test_web_server.py": "4ecc69a41812a9fc25ac39df8523a09ffb7879c956b3d72df6ba82dced7975ba"
+  },
+  "limits": [
+    "No new native Windows or distro installation tests",
+    "No installer build, replacement, tag or release promotion",
+    "No new browser walkthrough or full production service export in this sync pass",
+    "No production restart, publishing/upload of church media or local data backup"
+  ],
+  "repository_visibility": "public; unchanged by sync"
+}

@@ -33,7 +33,7 @@ For the original folder installation, replace the service name with `ccs-video-c
 cat ~/.local/share/ccs-video-cleanup/jobs/VIDEO_ID/status.json
 ```
 
-Look at the named stage log in that folder. Correct the reported cause, then retry **Prepare sermon** or the appropriate CLI command. Successfully completed caches are reused. A failed render is not a finished result; inspect `validation.json` and `intro.png` before accepting it.
+Look at the named stage log in that folder. Correct the reported cause, then retry **Download and find the sermon** in current source (or **Prepare sermon** in earlier installers) or the appropriate CLI command. Successfully completed caches are reused. A failed render is not a finished result; inspect `validation.json` and `intro.png` before accepting it.
 
 ## Reporting a problem
 
@@ -43,7 +43,7 @@ Use the repository's [issues](https://github.com/sthuizen/ccs-video-cleanup/issu
 
 Open **Setup log** from the application's Start menu folder, or expand **Setup details** in the browser. **Try setup again** resumes preparation after fixing internet access or approving the Microsoft prerequisite. Do not delete video jobs to repair tool setup. A failed hash check requires a clean retry or an updated release, never disabling verification. For a managed PC, an administrator may need to install the Microsoft Visual C++ x64 runtime.
 
-An unknown-publisher/SmartScreen prompt is possible because the church installer is unsigned. Confirm the private release origin and checksum. Normal use does not require administrator rights. Another application occupying port 8765 prevents launch; close that conflicting application and reopen the shortcut. Check `%LOCALAPPDATA%\CCSVideoCleanup\server.log` if launch still fails.
+An unknown-publisher/SmartScreen prompt is possible because the church installer is unsigned. Confirm the repository release origin and checksum. Normal use does not require administrator rights. Another application occupying port 8765 prevents launch; close that conflicting application and reopen the shortcut. Check `%LOCALAPPDATA%\CCSVideoCleanup\server.log` if launch still fails.
 
 Updates and uninstall refuse to interrupt active processing. Finish the job first. Browser closing does not stop the server; reopening the shortcut reconnects. Uninstall retains `%LOCALAPPDATA%\CCSVideoCleanup`, including jobs and models. See the [Windows guide](../packaging/windows/README.md) for command-line maintenance.
 
@@ -60,3 +60,14 @@ On a new Windows installation, the default browser may show its own welcome scre
 - Linux: the tray needs GTK/Ayatana AppIndicator and a desktop tray host. Check `systemctl --user status ccs-video-cleanup-packaged-tray.service` for the packaged app. Desktop environments without a tray host still have browser progress.
 - If a cached file has a lower resolution, choose a higher resolution and prepare again to download that source. The app does not invent detail by upscaling.
 - Delete controls are under **Manage saved services**, closed by default. Review, acknowledgment and a typed phrase are all required. Deleted jobs go to Trash/Recycle Bin.
+
+## Current four-stage source interface
+
+- Step3 opens as soon as clip details are submitted. Wait for local sample creation;
+  old cards are hidden until ready. A failed request returns to step2 with the error.
+- Editing clip details marks them unsaved and prevents later creation until confirmed.
+- Continuing with audio chooses it; use the separate Create action in step4 to render.
+- Interrupted status means saved progress has no active worker. Inspect the error/logs
+  and continue through the appropriate stage; do not erase caches or force another worker.
+- Storage management is under Choose service -> Open saved service -> Manage storage.
+- Published installers/PDFs can show older labels; source changes are not yet packaged.
