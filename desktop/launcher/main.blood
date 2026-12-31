@@ -1,0 +1,48 @@
+namespace ccslauncher
+
+@derive(std.Json)
+priv struct Health { app: str, instance: str, version: str }
+
+priv fn ready(body: str) -> bool {
+    let result: Option<Health> = try std.json.decode<Health>(body)
+    let .Some(h) = result else { return false }
+    h.app == "ccs-video-cleanup" && h.instance == "ccs-sermon-desktop"
+}
+
+priv fn run(program: str, args: Vec<str>) -> Option<str> needs { std.sys.Process } {
+    let cmd = std.sys.command(program)
+    for arg in args { std.sys.arg(mut cmd, arg) }
+    std.sys.timeout(mut cmd, 15000000000)
+    let result: Option<std.sys.Output> = try std.sys.Process.run(cmd)
+    let .Some(out) = result else { return .None }
+    .Some(out.stdout.clone())
+}
+
+priv fn problem(detail: str) -> u8 needs { std.sys.Process } {
+    let _ = run("/usr/bin/notify-send", ["Christ Church Sermon Desktop", detail.clone()])
+    1
+}
+
+pub fn main() -> u8 needs { std.sys.Process, std.sys.Env } {
+    let base = "http://127.0.0.1:8876"
+    if run("/usr/bin/systemctl", ["--user", "start", "ccs-sermon-desktop.service", "ccs-sermon-desktop-tray.service"]).is_none() {
+        return problem("Could not start the app. Check the systemd user services.")
+    }
+    let body = run("/usr/bin/curl", ["-q", "-fsS", "--noproxy", "*", "--max-time", "2", "--retry", "6", "--retry-connrefused", "--retry-delay", "1", "$base/api/health"]) ?? ""
+    if !ready(body) { return problem("The local app did not answer on port 8876. Try again or check for a port conflict.") }
+    if std.sys.Env.arg(0) is .Some(flag) {
+        if flag == "--check" { return 0 }
+    }
+    if run("/usr/bin/xdg-open", [base.clone()]).is_none() {
+        return problem("Open $base in your browser.")
+    }
+    0
+}
+
+test "recognises the installed server" {
+    assert ready("{\"app\":\"ccs-video-cleanup\",\"instance\":\"ccs-sermon-desktop\",\"version\":\"local\"}")
+}
+test "rejects wrong or incomplete servers" {
+    assert !ready("not JSON")
+    assert !ready("{\"app\":\"ccs-video-cleanup\",\"instance\":\"preview\",\"version\":\"local\"}")
+}

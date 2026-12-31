@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Christ Church Sermon Desktop
+Comment=Prepare a sermon video and podcast from a recorded service
+Keywords=Southampton;CCS;Sermon;Church;Podcast;Video;
+Exec="@ROOT@/.tools/bin/ccs-sermon-desktop"
+Icon=@ROOT@/assets/ccs-tray.svg
+Terminal=false
+Categories=AudioVideo;Video;
+StartupNotify=false

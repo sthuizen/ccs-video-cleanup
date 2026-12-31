@@ -1,0 +1,15 @@
+[Unit]
+Description=Christ Church Sermon Desktop server
+PartOf=graphical-session.target
+
+[Service]
+WorkingDirectory=%h/.local/share/ccs-sermon-desktop
+Environment=CCS_APP_ID=ccs-sermon-desktop
+Environment=CCS_APP_VERSION=0.1.0-preview
+ExecStart=%h/.local/share/ccs-sermon-desktop/ccs-cleanup serve --port 8876
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,18 @@
+[Unit]
+Description=Christ Church Sermon Desktop tray
+Wants=ccs-sermon-desktop.service
+After=ccs-sermon-desktop.service
+PartOf=graphical-session.target
+
+[Service]
+WorkingDirectory=%h/.local/share/ccs-sermon-desktop
+Environment=CCS_SERVER_SERVICE=ccs-sermon-desktop.service
+Environment=CCS_APP_URL=http://127.0.0.1:8876
+Environment=CCS_TRAY_OPEN=%h/.local/share/ccs-sermon-desktop/.tools/bin/ccs-sermon-desktop
+ExecStart=/usr/bin/python3 %h/.local/share/ccs-sermon-desktop/tools/tray.py
+Restart=on-failure
+RestartSec=4
+UMask=0077
+
+[Install]
+WantedBy=graphical-session.target

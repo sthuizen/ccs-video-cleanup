@@ -4,6 +4,12 @@ Prepare a full church-service recording into a sermon video and/or podcast audio
 
 **Choose the installer for your computer:** [Windows 10/11](https://github.com/sthuizen/ccs-video-cleanup/releases/tag/v1.4.0) or [Ubuntu/Debian](https://github.com/sthuizen/ccs-video-cleanup/releases/tag/v1.4.0). This repository preserves earlier versions too. Version 1.0.0 is a legacy archive.
 
+## Separate Linux desktop app
+
+[**Christ Church Sermon Desktop**](desktop/README.md) is a source preview for x86-64 Linux. Its Blood launcher opens the four-stage editor in your browser. Follow processing from the tray, play the latest video or podcast, and choose whether the app starts at login. It has its own user services, local port and saved-service library.
+
+[Install and use the desktop app](desktop/README.md#install) · [See the interface](desktop/docs/workspace.png) · [Build and test notes](desktop/docs/DEVELOPMENT.md)
+
 ## Install on Windows 10 or 11
 
 1. Download `ccs-video-cleanup_1.4.0_windows_x64_setup.exe` and its `.exe.sha256` checksum from the [Windows release](https://github.com/sthuizen/ccs-video-cleanup/releases/tag/v1.4.0).
@@ -33,11 +39,10 @@ The package uses APT for standard dependencies. Specialist AI packages, the YouT
 
 ## Current source and handover
 
-The four-stage interface below is the current `main` source and is newer than the
-published installers. Source regression checks passed: **80 Python tests and 10 Deno
-browser harnesses**. See [current state](docs/CURRENT_STATE.md),
-[next actions](docs/NEXT_ACTIONS.md), [interface flow](docs/INTERFACE_FLOW.md) and
-[4 November verification](docs/validation/source-2026-11-04.md).
+The four-stage editor in this checkout is newer than the published installers.
+The [desktop test record](desktop/docs/DEVELOPMENT.md) covers the new launcher,
+tray, installer and shared editor. See the [interface flow](docs/INTERFACE_FLOW.md)
+and [November baseline](docs/validation/source-2026-11-04.md) for background.
 Version 1.4.0 remains the recommended tested installer; the existing 1.4.1 startup-control
 candidate remains an unpublished draft. This source sync does not rebuild or promote it.
 

@@ -17,3 +17,35 @@ def progress_feedback(rows,selected=None):
     if active:timing+=' · '+(f'About {duration(status["eta_seconds"])} remaining' if status.get('eta_seconds') is not None else 'Time remaining: estimating…')
     return dict(title=(current.get('plan') or {}).get('title') or ('Service · '+(current.get('plan') or {})['date'] if (current.get('plan') or {}).get('date') else current['id']),task=task,detail=detail[:100],timing=timing,badge=badge)
 
+
+
+def latest_exports(jobs):
+    """Offer only the requested, fully validated outputs of the last finished job."""
+    import json
+    choices=[]
+    for folder in jobs.glob('*'):
+        if folder.is_symlink() or not folder.is_dir():
+            continue
+        def read(name):
+            return json.loads((folder/name).read_text(encoding='utf-8'))
+        try:
+            if read('status.json')['stage']!='Finished':
+                continue
+            outputs=read('export-settings.json')['outputs'] if (folder/'export-settings.json').exists() else ['youtube']
+            paths={}
+            for kind,key,filename,check in [
+                ('youtube','video','finished.mp4','validation.json'),
+                ('spotify','podcast','podcast.mp3','podcast-validation.json'),
+            ]:
+                path=folder/filename
+                if kind in outputs and path.is_file() and not path.is_symlink() and read(check)['full_decode']=='passed':
+                    paths[key]=path
+            if paths:
+                title=read('plan.json').get('title') or folder.name
+                choices.append(((folder/'status.json').stat().st_mtime_ns, title,dict(paths,folder=folder)))
+        except (OSError,ValueError,KeyError,TypeError,AttributeError):
+            continue
+    if not choices:
+        return '',{}
+    _,title,paths=max(choices,key=lambda entry:entry[0])
+    return title,paths
