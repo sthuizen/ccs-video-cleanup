@@ -24,3 +24,15 @@ document.querySelector('#date').value='31/02/2026';
 await document.querySelector('#render').onclick();
 if(!document.querySelector('#notice').textContent.includes('valid sermon date'))throw Error('Invalid calendar date accepted');
 console.log('UK date input saves ISO dates and rejects impossible dates.');
+
+const player=document.querySelector('#source');
+player.currentTime=2456.789;
+player.pause=()=>{};
+player.play=()=>{};
+document.querySelector('#mark-start').onclick();
+if(document.querySelector('#start').value!=='00:40:56.789')throw Error('Playhead precision was lost');
+await document.querySelector('#previewStart').onclick();
+if(player.currentTime!==2448.789)throw Error('Preview ignored the captured cut point');
+document.querySelector('#end').value='01:01:10';
+await document.querySelector('#previewEnd').onclick();
+if(player.currentTime!==3640)throw Error('Preview ignored the edited end time');

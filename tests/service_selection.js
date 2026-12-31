@@ -19,3 +19,13 @@ if(api.get()!==null)throw Error('Missing job left a stale selection');
 console.log('Launch, polling, explicit selection, clearing selection and missing jobs passed.');
 
 if(!selections.includes(null)||!selections.includes(job.id)||selections.at(-1)!==null)throw Error('Tray selection does not follow browser selection');
+
+jobs=[job,{...job,id:'another',plan:{date:'2026-12-25',passage:'Luke 2',title:'<Christmas>'}}];
+await api.refresh();
+for(const query of ['lUkE','25/12','christmas']){
+ document.querySelector('#search').value=query;
+ document.querySelector('#search').oninput();
+ const results=document.querySelector('#matches').innerHTML;
+ if(!results.includes('&lt;Christmas&gt;')||results.includes('Previous sermon'))throw Error('Search failed for '+query);
+}
+if(api.get()!==null)throw Error('Search selected a job');

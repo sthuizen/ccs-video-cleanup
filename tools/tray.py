@@ -18,10 +18,13 @@ if os.environ.get('CCS_SERVER_SERVICE')=='ccs-video-cleanup-packaged.service':
 from ccs.common import DATA_ROOT, file_lock, LockBusy
 
 SERVICE=os.environ.get('CCS_SERVER_SERVICE','ccs-video-cleanup.service')
+DESKTOP=SERVICE=='ccs-sermon-desktop.service'
+APP_TITLE='Christ Church Sermon Desktop' if DESKTOP else 'Christ Church Video Cleanup'
+INDICATOR_ID=b'ccs-sermon-desktop' if DESKTOP else b'ccs-video-cleanup'
 STARTUP_PREFERENCE=DATA_ROOT/'.tools/login-startup.json'
-URL='http://127.0.0.1:8765'
+URL=os.environ.get('CCS_APP_URL','http://127.0.0.1:8765')
 
-from ccs.tray_feedback import progress_feedback
+from ccs.tray_feedback import latest_exports
 from ccs import startup
 
 def stop_server(force=False):
@@ -52,13 +55,32 @@ class Controller:
         }
         for name,(args,result) in functions.items():
             function=getattr(self.lib,name);function.argtypes=args;function.restype=result
-        self.indicator=self.lib.app_indicator_new(b'ccs-video-cleanup',str(ROOT/'assets/ccs-tray.svg').encode(),0)
-        self.lib.app_indicator_set_title(self.indicator,b'Christ Church Video Cleanup')
+        self.indicator=self.lib.app_indicator_new(INDICATOR_ID,str(ROOT/'assets/ccs-tray.svg').encode(),0)
+        self.lib.app_indicator_set_title(self.indicator,APP_TITLE.encode())
         self.menu=Gtk.Menu()
         self.status=Gtk.MenuItem(label='Checking service…');self.status.set_sensitive(False);self.menu.append(self.status)
         self.feedback={}
         for key in ('title','detail','timing'):
             item=Gtk.MenuItem(label='');item.set_sensitive(False);self.menu.append(item);self.feedback[key]=item
+        self.menu.append(Gtk.SeparatorMenuItem())
+        self.paths={}
+        self.previous_paths={}
+        self.actions={}
+        for label,handler in [
+            ('Open '+APP_TITLE,self.open_app),
+            ('Open saved services folder',lambda *_: self.open_file(DATA_ROOT/'jobs')),
+        ]:
+            item=Gtk.MenuItem(label=label)
+            item.connect('activate',handler)
+            self.menu.append(item)
+        self.exports_title=Gtk.MenuItem(label='Latest exports')
+        self.exports_title.set_sensitive(False)
+        self.menu.append(self.exports_title)
+        for key,label in [('video','Play video'),('podcast','Play podcast'),('folder','Show export folder')]:
+            item=Gtk.MenuItem(label=label)
+            item.connect('activate',lambda _,k=key: self.open_file(self.paths.get(k)))
+            self.menu.append(item)
+            self.actions[key]=item
         self.menu.append(Gtk.SeparatorMenuItem())
         self.startup_item=Gtk.CheckMenuItem(label='Start automatically at login')
         try:
@@ -69,8 +91,9 @@ class Controller:
             self.startup_item.set_tooltip_text('Login startup requires installed systemd user services.')
         self.startup_item.connect('toggled',self.toggle_startup)
         self.menu.append(self.startup_item)
-        for title,handler in [('Open Christ Church Video Cleanup',self.open_app),('Quit and stop services',self.quit)]:
-            item=Gtk.MenuItem(label=title);item.connect('activate',handler);self.menu.append(item)
+        item=Gtk.MenuItem(label='Quit and stop services')
+        item.connect('activate',self.quit)
+        self.menu.append(item)
         self.menu.show_all()
         capsule=ctypes.pythonapi.PyCapsule_GetPointer
         capsule.argtypes=[ctypes.py_object,ctypes.c_char_p];capsule.restype=ctypes.c_void_p
@@ -90,20 +113,39 @@ class Controller:
         self.checking=True
         def fetch():
             try:
-                rows=json.load(urllib.request.urlopen(URL+'/api/jobs',timeout=2))
-                selection=json.load(urllib.request.urlopen(URL+'/api/selection',timeout=2))
-                busy=any(r.get('audio_busy') for r in rows)
-                feedback=progress_feedback(rows,selection.get('id'))
-            except Exception:busy=None;feedback=dict(task='Status unavailable · open app to check',title='',detail='',timing='',badge='')
+                with urllib.request.urlopen(URL+'/api/tray',timeout=2) as response:
+                    state=json.load(response)
+                busy=state['busy']
+                feedback=state['feedback']
+            except (OSError,ValueError,KeyError):
+                busy=None
+                feedback=dict(task='Status unavailable · open app to check',title='',detail='',timing='',badge='')
+            title,paths=latest_exports(DATA_ROOT/'jobs')
             def update():
+                self.paths=paths
+                self.exports_title.set_label('Latest · '+title[:48] if paths else 'No finished exports yet')
+                for key,action in self.actions.items():
+                    action.set_visible(key in paths)
+                if self.latest_busy and busy is False and paths and paths!=self.previous_paths:
+                    try:
+                        subprocess.Popen(['notify-send','--','Christ Church · Exports ready',title])
+                    except OSError:
+                        pass
+                self.previous_paths=paths
                 self.checking=False;self.latest_busy=busy;self.status.set_label(feedback['task'])
                 for key,item in self.feedback.items():
                     item.set_label(feedback[key] or '');item.set_visible(bool(feedback[key]))
                 self.lib.app_indicator_set_label(self.indicator,feedback['badge'].encode(),b'100%')
-                self.lib.app_indicator_set_title(self.indicator,('Christ Church Video Cleanup · '+feedback['task']).encode())
+                self.lib.app_indicator_set_title(self.indicator,(APP_TITLE+' · '+feedback['task']).encode())
                 return False
             self.GLib.idle_add(update)
         threading.Thread(target=fetch,daemon=True).start();return True
+
+    def open_file(self,path):
+        if path and path.exists():
+            subprocess.Popen(['xdg-open',str(path)])
+        else:
+            self.message('File unavailable','Open the app to check saved services.')
 
     def open_app(self,*args):
         command=os.environ.get('CCS_TRAY_OPEN')
@@ -162,8 +204,12 @@ class Controller:
         threading.Thread(target=work,daemon=True).start()
 
     def signal_quit(self):
-        # A systemd stop of the tray also stops the server and its subprocesses.
-        self.shutdown(True);return False
+        if DESKTOP:
+            # Stopping the indicator alone must not interrupt the media worker.
+            self.Gtk.main_quit()
+        else:
+            self.shutdown(True)
+        return False
 
 def main():
     try:

@@ -41,3 +41,22 @@ class TrayProgress(unittest.TestCase):
         rows=[dict(id='old',status=dict(stage='Needs information',active=False)),
               dict(id='new',status=dict(stage='Downloading',active=True,percent=20))]
         self.assertEqual(tray.progress_feedback(rows,'old')['badge'],'20%')
+
+    def test_latest_exports_excludes_stale_and_unchecked_media(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as root:
+            job=Path(root)/'demo'
+            job.mkdir()
+            (job/'plan.json').write_text('{"title":"Test"}')
+            (job/'status.json').write_text('{"stage":"Finished"}')
+            for name in ('finished.mp4','podcast.mp3'):
+                (job/name).touch()
+            self.assertEqual(tray.latest_exports(Path(root)),('',{}))
+            for name in ('validation.json','podcast-validation.json'):
+                (job/name).write_text('{"full_decode":"passed"}')
+            (job/'export-settings.json').write_text('{"outputs":["spotify"]}')
+            title,paths=tray.latest_exports(Path(root))
+            self.assertEqual(title,'Test')
+            self.assertEqual(paths,dict(folder=job,podcast=job/'podcast.mp3'))
+            (job/'status.json').write_text('{"stage":"Rendering"}')
+            self.assertEqual(tray.latest_exports(Path(root)),('',{}))

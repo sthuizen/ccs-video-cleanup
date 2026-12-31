@@ -27,11 +27,120 @@
 .journey{scroll-margin-top:110px}
 
 .preset-default{display:inline-block;margin-left:8px;padding:3px 8px;border:1px solid #fa9a2b;border-radius:20px;color:#ffb455;font-size:11px;font-weight:600;vertical-align:middle}
+/* Sermon workspace */
+:root{background:#0d1623;color:#f5f7fb;--line:#304055;--gold:#ffb459;--surface:#162335}
+body{max-width:1060px}
+.app-header{gap:14px;padding:24px 0;border-bottom:1px solid var(--line)}
+.app-header h1{font-size:21px;margin:0 0 2px}
+.app-header p{font-size:13px}
+.app-header img{width:155px}
+.brand-mark{width:44px;height:44px}
+.app-header img:not([hidden])+.brand-mark{display:none}
+.local{margin-left:auto;display:flex;align-items:center;gap:9px;font-size:13px;color:#bac9da}
+.local:before{content:"";width:7px;height:7px;background:#72dcaf;border-radius:50%;box-shadow:0 0 0 4px #72dcaf16}
+#workflow{background:#0d1623f5;border:0;padding:16px 0;gap:12px}
+#workflow button,#workflow button[aria-current=step]{padding:8px 4px 8px 52px;background:none;border:0;box-shadow:none;min-height:54px}
+#workflow button:before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:38px;height:38px;background:#1c2b3e;border:1px solid #394960;border-radius:12px}
+#workflow button:after{content:"";position:absolute;left:10px;top:calc(50% - 10px);width:20px;height:20px;background:currentColor;mask:var(--icon) center/contain no-repeat}
+#workflow button[aria-current=step]{color:var(--gold)}
+#workflow button[aria-current=step]:before{background:#382d23;border-color:#bc8244}
+#workflow button:disabled{opacity:.74}
+#workflow button span{margin:1px 0 0}
+#workflow button.done:not([aria-current]){color:#8de2bf}
+#workflow button:enabled:hover{background:#ffffff08}
+.journey{isolation:isolate;position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(110deg,#1c3048,#22364e);padding:26px 32px;margin-bottom:18px;border:1px solid #33465f}
+.journey h2{font-size:32px;letter-spacing:-1px;margin:5px 0}
+.journey #workflow-next,.journey h2,.service-context{max-width:61%;color:#d3deea}
+.journey h2{color:white}
+.landscape{position:absolute;right:0;bottom:0;width:46%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 40%)}
+#change-service{background:#112033ed;padding:6px 14px}
+#notice:empty{display:none}
+#notice:not(:empty){background:#101b29;padding:10px;border-radius:8px;margin-top:10px}
+.workflow-section[open]{background:var(--surface);border-color:var(--line);padding:26px 32px;border-radius:18px}
+.workflow-section[open]>summary{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.source-modes{max-width:none;border:0;border-bottom:1px solid var(--line);background:none;border-radius:0;gap:26px;margin:-12px 0 24px;padding:0}
+.source-modes button,.source-modes button[aria-pressed=true]{display:flex;align-items:center;justify-content:center;gap:8px;flex:none;background:none;box-shadow:none;padding:12px 2px 15px;border-radius:0;border-bottom:2px solid transparent}
+.source-modes button[aria-pressed=true]{color:var(--gold);border-color:currentColor}
+.source-modes svg{width:18px;height:18px}
+#step-source label{font-size:14px;color:#e5edf8;font-weight:600}
+input,#step-source select{background:#0f1a2b!important;border:1px solid #41536b!important;padding:12px 14px;border-radius:9px}
+input::placeholder{color:#899bb3}
+#step-source .row{align-items:stretch}
+#step-source #check-resolutions{background:#ffb459;color:#152234;border:0}
+#step-source:has(#resolution:enabled) #check-resolutions{background:#283b51;color:#edf5ff}
+#source-new>p{margin:7px 0 18px;color:#afc0d5;font-size:13px}
+#source-new small{font-size:13px;color:#afc0d5}
+#step-source #prepare{margin:2px 0 0;background:var(--gold)}
+#step-source #prepare:disabled{background:#304157;color:#a6b6c9;opacity:1}
+#step-source select:disabled{opacity:.72}
+button:enabled:hover{filter:brightness(1.12)}
+#source-new>details summary,.library-panel>summary{color:#c2cfde;font-size:14px}
+#resolution-status[data-error=true]{color:#ffb2a6}
+#matches{display:grid;gap:8px;margin:14px 0}
+#matches button{text-align:left;display:flex;align-items:center;justify-content:space-between;gap:12px;overflow-wrap:anywhere}
+#matches small{flex:none;color:#b7c7dc}
+@media(max-width:760px){
+ .app-header{padding:16px 0}.local{display:none}
+ #workflow{gap:4px;padding:9px 0}
+ #workflow button,#workflow button[aria-current=step]{padding:8px 2px;text-align:center;font-size:12px}
+ #workflow button:before,#workflow button:after{display:none}
+ .journey,.workflow-section[open]{padding:20px}
+ .journey h2{font-size:26px}
+ .journey #workflow-next,.journey h2,.service-context{max-width:100%}
+ .landscape{opacity:.22;width:75%}
+ #step-source .row button,#prepare{width:100%}
+ .source-modes{gap:14px;margin-bottom:18px}
+ .source-modes button{font-size:13px}
+ #matches button{display:grid;gap:4px}
+}
+@media(max-width:480px){
+ .source-modes button svg{display:none}
+ .landscape{opacity:.14}
+ .source-modes button{flex:1;padding-inline:0}
+ .journey,.workflow-section[open]{padding:16px}
+ .app-header .brand-mark{display:block}
+ .app-header img{display:none}
+ #workflow button,#workflow button[aria-current=step]{font-size:11px}
+}
+#workflow [data-step=source]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M4%205h16q2%200%202%202v10q0%202-2%202H4q-2%200-2-2V7q0-2%202-2ZM10%209l5%203-5%203Z%22/%3E%3C/svg%3E")}
+#workflow [data-step=review]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M3%205h18v14H3ZM7%205v14M17%205v14M3%2010h4m10%200h4M3%2014h4m10%200h4%22/%3E%3C/svg%3E")}
+#workflow [data-step=audio]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M3%2010v4m4-8v12m5-15v18m5-14v10m4-7v4%22/%3E%3C/svg%3E")}
+#workflow [data-step=output]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M12%203v12m-5-5%205%205%205-5M4%2015v6h16v-6%22/%3E%3C/svg%3E")}
+.clip-actions{display:grid;grid-template-columns:repeat(2,1.25fr 1fr);gap:8px;margin:12px 0 18px}
+.clip-actions button{padding:8px}
+#clip-feedback{color:#ffb2a6}
+@media(max-width:900px){.clip-actions{grid-template-columns:1.25fr 1fr}}
 </style>
-<header class="app-header"><img src="/logo.png" alt="Christ Church Southampton" onerror="this.hidden=true"><div><h1>Prepare a sermon</h1><p>Choose the service. Check the clip. Listen. Create your files.</p></div></header>
+<header class="app-header"><img src="/logo.png" alt="Christ Church Southampton" onerror="this.hidden=true"><svg class="brand-mark" aria-hidden="true" viewBox="0 0 44 44"><rect width="44" height="44" rx="13" fill="#ffb459"/><path stroke="#152234" stroke-width="5" d="M22 8v28M12 18h20"/></svg>
+<div><h1>Christ Church</h1><p>Sermon video &amp; podcast</p></div><span class="local">Local workspace</span></header>
 <nav id="workflow" aria-label="Sermon preparation steps"></nav>
-<main id="main"><section class="journey" aria-labelledby="journey-title"><div class="journey-top"><span id="journey-position" class="eyebrow">Step 1 of 4</span><button id="change-service" class="text-button" hidden>Change service</button></div><p id="service-context" class="service-context" hidden></p><h2 id="journey-title">Choose your service</h2><p id="workflow-next" role="status">Paste a YouTube link or open a saved service below.</p><div id="notice" role="status"></div></section>
-<details class="panel workflow-section" id="step-source" open><summary>1. Choose service</summary><div class="source-modes" role="group" aria-label="Choose how to start"><button id="source-new-button" aria-pressed="true">New service</button><button id="source-saved-button" aria-pressed="false">Open saved service</button></div><p id="source-working" hidden>Preparing this service. Progress appears below. You’ll check the clip in step 2 when it is ready.</p><div id="source-saved" hidden><section class="saved-services-box" aria-label="Prepared services and storage"><label for="history">Open a saved service</label><select id="history" style="width:100%;padding:12px;border-radius:8px;background:#192938;color:white;border:1px solid #496072"></select><details class="library-panel"><summary>Manage storage</summary><p id="library-help"></p><div id="saved-services"></div><p><button id="delete-all" class="danger secondary" disabled>Delete all saved services…</button></p></details></section></div><div id="source-new"><label for="url">YouTube service URL</label><div class="row"><input id="url" placeholder="https://www.youtube.com/live/…" type="url"><button id="check-resolutions" class="secondary">Check resolutions</button></div><p id="resolution-status" role="status">Paste a service URL to see its available resolutions.</p><label for="resolution">Video resolution</label><select id="resolution" disabled style="width:100%;padding:12px;border-radius:8px;background:#192938;color:white;border:1px solid #496072"><option value="">Check the service URL first</option></select><p><small>Highest resolution is selected by default. Lower resolutions use less storage. Audio quality is kept at its best available level.</small></p><button id="prepare" disabled>Download and find the sermon →</button><p><small>Next: check the reading and sermon cut points. You can leave this page open while preparation runs.</small></p><details><summary>Download access</summary><p><small>If YouTube requests a sign-in, use your signed-in browser's cookies. The app remembers this browser choice. Cookies are read locally for each download. Clear the field to download without them.</small></p><label for="cookies">Browser name (optional)</label><input id="cookies" value="firefox" placeholder="firefox"></details></div></details>
+<main id="main"><section class="journey" aria-labelledby="journey-title"><svg class="landscape" aria-hidden="true" viewBox="0 0 460 164">
+<defs>
+ <radialGradient id="glow"><stop stop-color="#ffb158" stop-opacity=".56"/><stop offset="1" stop-color="#ff8760" stop-opacity="0"/></radialGradient>
+ <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffe4a2"/><stop offset="1" stop-color="#fb9152"/></linearGradient>
+ <path id="fir" d="M0 0l-6 18h3l-6 13h4l-7 15h24L5 31h4L3 18h3Z"/>
+</defs>
+<ellipse cx="265" cy="102" rx="210" ry="102" fill="url(#glow)"/>
+<circle fill="url(#sun)" cx="265" cy="102" r="56"/>
+<path stroke="#ffda9d" opacity=".6" stroke-linecap="round" d="M116 80h124m-76-5h45m97-9h87m-40-5h41M278 97h81"/>
+<path fill="none" stroke="#131f33" stroke-width="2" d="M164 45q7-2 11 5 4-7 11-6m-47 14q5-2 8 3 3-5 8-4m40-24q5-1 8 4 3-5 8-4"/>
+<path fill="#766375" d="M0 109l93-18 33 4 41-9 75 27 130-23 88-9v83H0Z"/>
+<path fill="#474962" d="M0 114Q90 75 257 126Q365 74 460 96V164H0Z"/>
+<path fill="#2d3950" d="M0 150Q92 83 228 134T460 90V164H0Z"/>
+<g fill="#142238">
+<path d="M303 115V81h-3l13-34 12 34h-3v8h34l17 19h-5v15Z"/>
+<path stroke="#142238" stroke-width="2" d="M313 52V35m-6 7h12"/>
+<path fill="#ffc274" d="M310 93v-7q3-6 6 0v7Zm-2 22v-10q5-10 10 0v10Zm24-4v-8q2-6 5 0v8Zm12 0v-8q2-6 5 0v8Z"/>
+<use href="#fir" x="285" y="86"/><use href="#fir" x="272" y="96"/>
+<use href="#fir" x="389" y="78"/><use href="#fir" x="410" y="73"/>
+<use href="#fir" transform="translate(442 38) scale(1.9)"/>
+<path d="M0 164Q120 160 230 128T460 109V164Z"/>
+</g>
+<path fill="#0e1b2b" d="M0 134Q97 112 206 146T460 118V164H0Z"/>
+</svg><div class="journey-top"><span id="journey-position" class="eyebrow">Step 1 of 4</span><button id="change-service" class="text-button" hidden>Change service</button></div><p id="service-context" class="service-context" hidden></p><h2 id="journey-title">Choose your service</h2><p id="workflow-next" role="status">Paste a YouTube link or open a saved service below.</p><div id="notice" role="status"></div></section>
+<details class="panel workflow-section" id="step-source" open><summary>1. Choose service</summary><div class="source-modes" role="group" aria-label="Choose how to start"><button id="source-new-button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>New service</button><button id="source-saved-button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6q0-2 2-2h5l3 3h9v13H2ZM2 10h19"/></svg>Saved services <span id="count"></span></button></div><p id="source-working" hidden>Preparing this service. Progress appears below. You’ll check the clip in step 2 when it is ready.</p><div id="source-saved" hidden><section class="saved-services-box" aria-label="Prepared services and storage"><label for="search">Find a saved service</label>
+<input type="search" id="search" placeholder="Search by title, passage or date">
+<div id="matches"></div><label for="history">Open a saved service</label><select id="history" style="width:100%;padding:12px;border-radius:8px;background:#192938;color:white;border:1px solid #496072"></select><details class="library-panel"><summary>Manage storage</summary><p id="library-help"></p><div id="saved-services"></div><p><button id="delete-all" class="danger secondary" disabled>Delete all saved services…</button></p></details></section></div><div id="source-new"><label for="url">YouTube service link</label><div class="row"><input id="url" placeholder="https://www.youtube.com/live/…" type="url"><button id="check-resolutions" class="secondary">Check resolutions</button></div><p id="resolution-status" role="status">Use the link to a completed service.</p><label for="resolution">Video resolution</label><select id="resolution" disabled style="width:100%;padding:12px;border-radius:8px;background:#192938;color:white;border:1px solid #496072"><option value="">Check resolutions first</option></select><p><small>Lower resolutions save space while keeping the best available audio.</small></p><button id="prepare" disabled>Download and find the sermon →</button><details><summary>Download access</summary><p><small>If YouTube requests a sign-in, use your signed-in browser's cookies. The app remembers this browser choice. Cookies are read locally for each download. Clear the field to download without them.</small></p><label for="cookies">Browser name (optional)</label><input id="cookies" value="firefox" placeholder="firefox"></details></div></details>
 <dialog id="delete-dialog" aria-labelledby="delete-title"><h2 id="delete-title"></h2><p id="delete-summary"></p><ul id="delete-items"></ul><div id="delete-checks" hidden><label class="delete-ack"><input type="checkbox" id="delete-ack"> I understand this removes the saved videos, samples and analysis from the app.</label><label id="delete-phrase-label" for="delete-phrase"></label><input id="delete-phrase" autocomplete="off" spellcheck="false"></div><p id="delete-error" role="alert" class="error"></p><div class="delete-actions"><button id="delete-cancel" class="secondary">Cancel</button><button id="delete-next" class="danger">Review deletion</button><button id="delete-confirm" class="danger" hidden disabled>Move to Trash</button></div></dialog><div id="export-parking" hidden><fieldset class="export-options" id="export-options" hidden><legend>Choose your files</legend><div class="export-choices"><label><input id="export-youtube" type="checkbox" checked><span><strong>Video for YouTube</strong><small>Full-quality MP4 with the church intro.</small></span></label><label><input id="export-spotify" type="checkbox"><span><strong>Audio for Spotify</strong><small>Upload-ready MP3 using the same chosen voice cleanup.</small></span></label></div><p id="export-help" role="status">Choose either destination or both. Audio is tested before any export is created.</p></fieldset></div><div id="jobs"></div></main>
 <script src="/audio-review.js"></script><script src="/library.js"></script>
 <script>
@@ -49,7 +158,21 @@ function parkExports(){const options=$('#export-options'),parking=$('#export-par
 function sourceMode(mode){
  for(const id of ['new','saved']){const section=$('#source-'+id);if(section)section.hidden=id!==mode;$('#source-'+id+'-button').setAttribute?.('aria-pressed',String(id===mode))}
 }
+$('#step-source').querySelector?.('summary')?.addEventListener?.('click',e=>e.preventDefault());
 $('#source-new-button').onclick=()=>sourceMode('new');$('#source-saved-button').onclick=()=>sourceMode('saved');
+function paintMatches(){
+ const query=$('#search').value.trim().toLowerCase();
+ const matches=rows.filter(r=>[r.id,r.plan?.title,r.plan?.passage,ukDate(r.plan?.date)].join(' ').toLowerCase().includes(query));
+ $('#count').textContent=rows.length||'';
+ const list=$('#matches');
+ list.innerHTML=(query?matches:matches.slice(0,5)).map(r=>`<button class="secondary" data-open="${esc(r.id)}"><span>${esc(r.plan?.title||r.id)}</span><small>${esc(ukDate(r.plan?.date))} · ${esc(r.status.stage)}</small></button>`).join('')||
+   (rows.length?'<p>No matching services. Try another title or date.</p>':'<p>No saved services yet. Start with New service.</p>');
+ list.querySelectorAll?.('[data-open]').forEach(b=>b.onclick=()=>{const id=b.dataset.open;
+  if(id===selected&&rows.find(r=>r.id===id)?.plan){workflowGo('review');return}
+  selected=id;lastKey='';refresh()});
+ $('#history').hidden=$('label[for="history"]').hidden=Boolean(query)||rows.length<=5;
+}
+$('#search').oninput=paintMatches;
 function rememberBrowser(){try{localStorage.setItem('ccs-download-browser',$('#cookies').value.trim())}catch{}}
 $('#cookies').onchange=()=>{rememberBrowser();resetResolution()};
 $('#history').onchange=()=>{selected=$('#history').value||null;lastKey='';refresh()};
@@ -82,8 +205,18 @@ async function post(path,data){let r=await fetch(path,{method:'POST',headers:{'C
 $('#prepare').onclick=async()=>{try{if(resolutionKey!==resolutionInput()){await checkResolutions();return;}$('#prepare').disabled=true;rememberBrowser();let j=await post('/api/start',{url:$('#url').value,cookies:$('#cookies').value||null,video_height:Number($('#resolution').value)});selected=j.id;lastKey='';if(typeof workflowPending==='function')workflowPending('review');await refresh()}catch(e){$('#notice').textContent=e.message}finally{$('#prepare').disabled=resolutionKey!==resolutionInput()}};
 let resolutionKey=null,resolutionRequest=0;
 function resolutionInput(){return JSON.stringify([$('#url').value.trim(),$('#cookies').value.trim()])}
-function resetResolution(){resolutionKey=null;resolutionRequest++;$('#resolution').disabled=true;$('#resolution').innerHTML='<option value="">Check the service URL first</option>';$('#prepare').disabled=true;$('#resolution-status').textContent='Check available resolutions for this service.'}
+function resetResolution(){
+ $('#check-resolutions').disabled=false;
+ $('#resolution-status').dataset.error='false';
+ resolutionKey=null;resolutionRequest++;$('#resolution').disabled=true;$('#resolution').innerHTML='<option value="">Check resolutions first</option>';$('#prepare').disabled=true;$('#resolution-status').textContent='Press Enter or choose Check resolutions.'}
 async function checkResolutions(){
+ if($('#check-resolutions').disabled)return;
+ resetResolution();
+ if(!$('#url').value.trim()){
+  $('#resolution-status').textContent='Paste a YouTube link first.';
+  $('#resolution-status').dataset.error='true';
+  $('#url').focus?.();return;
+ }
  const key=resolutionInput(),request=++resolutionRequest;
  $('#check-resolutions').disabled=true;$('#prepare').disabled=true;$('#resolution').disabled=true;
  $('#resolution-status').textContent='Checking available resolutions…';
@@ -93,24 +226,136 @@ async function checkResolutions(){
   $('#resolution').innerHTML=result.resolutions.map((h,i)=>`<option value="${h}">${h}p${i===0?' · Highest available':''}</option>`).join('');
   $('#resolution').value=String(result.resolutions[0]);$('#resolution').disabled=false;resolutionKey=key;$('#prepare').disabled=false;
   $('#resolution-status').textContent=result.cached?'An existing source is saved. Lower choices resize the finished video; the original and analysis are preserved.':'Choose your resolution, then prepare the sermon.';
- }catch(e){if(request===resolutionRequest)$('#resolution-status').textContent=e.message}
- finally{$('#check-resolutions').disabled=false}
+ }catch(e){if(request===resolutionRequest){$('#resolution-status').dataset.error='true';$('#resolution-status').textContent=e.message}}
+ finally{if(request===resolutionRequest)$('#check-resolutions').disabled=false}
 }
 $('#check-resolutions').onclick=checkResolutions;
 $('#url').oninput=resetResolution;
-$('#url').onchange=()=>{if($('#url').value.trim())checkResolutions()};
+$('#url').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();checkResolutions()}};
+function bindClipControls(plan){
+ const player=$('#source');
+ for(const [key,lead] of [['start',8],['end',30]]){
+  const field=$('#'+key),mark=$('#mark-'+key);
+  mark.disabled=true;
+  player.addEventListener?.('loadedmetadata',()=>{mark.disabled=false});
+  if(player.readyState>=1)mark.disabled=false;
+  mark.onclick=()=>{
+   player.pause();
+   field.value=new Date(Math.round(player.currentTime*1000)).toISOString().slice(11,23);
+   field.oninput();
+  };
+  const preview=$(key==='start'?'#previewStart':'#previewEnd');
+  preview.onclick=async()=>{
+   const value=field.value.trim();
+   const seconds=value===stamp(plan[key])?plan[key]:
+    /^(?:\d+:){0,2}\d+(?:\.\d+)?$/.test(value)?value.split(':').reduce((t,n)=>t*60+Number(n),0):NaN;
+   const feedback=$('#clip-feedback');
+   if(!Number.isFinite(seconds)||seconds>player.duration){
+    feedback.textContent='Enter a time within the recording in HH:MM:SS format.';
+    field.focus?.();return;
+   }
+   feedback.textContent='';
+   try{player.currentTime=Math.max(0,seconds-lead);await player.play()}
+   catch{feedback.textContent='Could not play this recording. Check the source video.'}
+  };
+ }
+}
 function show(r){if(outputSelectionJob!==r.id){outputSelectionJob=r.id;if(!outputChoiceDirty)for(const k of ['youtube','spotify'])$('#export-'+k).checked=(r.export_outputs||['youtube']).includes(k);outputChoiceDirty=false;outputChoiceChanged()}let p=r.plan;let out=`<div class="panel" id="job"><div class="row job-heading"><h2 style="flex:1">${esc(p?.title||'Preparing your service')}</h2><span class="badge" id="stage">${esc(r.status.stage)}</span></div><p id="detail">${esc(r.status.detail)}</p><div id="progress" class="progress-box" aria-live="off"></div>`;
 let output='';if(r.podcast)output+=`<h3>Spotify podcast audio</h3><audio controls preload="metadata" src="/files/${r.id}/podcast.mp3"></audio><p><a href="/files/${r.id}/podcast.mp3" download="Christ-Church-podcast.mp3">Download podcast MP3</a> · <a href="/files/${r.id}/podcast-validation.json" target="_blank">Audio report</a></p><p><small>Same chosen voice conditioning · MP3, mono, 48 kHz, 128 kbps. Upload this file in Spotify for Creators.</small></p>`;if(r.finished)output+=`${r.audio_review&&r.status.stage!=='Finished'?'<p>Existing finished video · your current audio trials have not been applied yet.</p>':''}${r.preview?'<p><small>Lightweight preview · the download keeps the full video quality.</small></p>':''}<video controls preload="metadata" src="/files/${r.id}/${r.preview?'preview.mp4?v='+r.preview_version:'finished.mp4'}" playsinline></video><p><a href="/files/${r.id}/finished.mp4" download="Christ-Church-sermon.mp4">Download full-quality sermon</a> · <a href="/files/${r.id}/validation.json" target="_blank">Processing report</a></p>`;
 if(!r.finished&&r.processed&&!r.audio_review)out+=`<h3>Processed sermon — intro pending</h3><video controls preload="metadata" src="/files/${r.id}/sermon.mp4"></video><p>The cleaned and stabilized sermon is ready. Add the missing intro title below to finish.</p>`;
 if(p){out+=`<details id="step-review" class="workflow-section" ${r.status.stage==='Needs information'?'open':''}><summary>2. Check clip &amp; intro</summary><p>Check where the reading begins and the sermon ends, then confirm the details for the intro card.</p>`;
 if(p.issues?.length&&!p.confirmed)out+=`<div class="issues">${p.issues.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`;
-out+=`<video controls preload="metadata" id="source" src="/files/${r.id}/source.mp4"></video><p><button id="previewStart" class="secondary">Play near the reading</button> <button id="previewEnd" class="secondary">Play near the ending</button></p><div class="grid">`;
+out+=`<video controls preload="metadata" id="source" src="/files/${r.id}/source.mp4"></video><div class="clip-actions">
+ <button id="previewStart" class="secondary">Play near the reading</button>
+ <button id="mark-start" class="secondary">Set start here</button>
+ <button id="previewEnd" class="secondary">Play near the ending</button>
+ <button id="mark-end" class="secondary">Set end here</button>
+</div><p id="clip-feedback" role="status"></p><div class="grid">`;
 for(let [k,label] of [['start','Reading starts (HH:MM:SS)'],['end','Sermon ends (HH:MM:SS)'],['date','Sermon date (DD/MM/YYYY)'],['passage','Bible passage'],['title','Sermon title']])out+=`<div class="${k==='title'?'full':''}"><label for="${k}">${label}</label><input id="${k}" type="text" ${k==='date'?'placeholder="DD/MM/YYYY" inputmode="numeric" maxlength="10"':''} value="${esc(['start','end'].includes(k)?stamp(p[k]):k==='date'?ukDate(p[k]):p[k])}"></div>`;
 out+=`</div><div class="step-actions"><button id="review-back" class="secondary">← Back to service</button><button id="render">Confirm details and continue to audio →</button></div><details><summary>Evidence and candidate sections</summary><pre>${esc(JSON.stringify({evidence:p.evidence,candidates:p.candidates},null,2))}</pre><a href="/files/${r.id}/transcript.txt" target="_blank">Open full timestamped transcript</a> · <a href="/files/${r.id}/screen-text.json" target="_blank">On-screen text</a></details></details>`}
 if(p)out+='<section id="audio-review"></section>';if(p||r.finished||r.podcast)out+=`<details id="step-output" class="workflow-section output-section"><summary>4. Create &amp; download</summary><p id="export-summary"></p><div id="export-destinations"></div><div class="step-actions" id="export-actions"><button id="export-back" class="secondary">← Back to audio</button><button id="export-create" disabled>Create video</button></div><p id="output-wait" role="status"></p><div class="ready-files">${output}</div><button id="export-again" class="secondary" hidden>Create different files</button><p class="export-note">Files are saved on this computer. Check the beginning and ending before uploading them yourself.</p></details>`;out+='</div>';parkExports();const destinations=$('#export-options');$('#jobs').innerHTML=out;const slot=$('#export-destinations');if(slot?.append&&destinations){slot.append(destinations);destinations.hidden=false}paintProgress();
-if(p){for(const key of ['start','end','date','passage','title'])$('#'+key).oninput=()=>{if(typeof reviewDirty!=='undefined')reviewDirty=true;if(typeof workflowPaint==='function')workflowPaint(r)};$('#review-back').onclick=()=>{if(typeof workflowGo==='function')workflowGo('source')};$('#previewStart').onclick=()=>{let v=$('#source');v.currentTime=Math.max(0,(p.start||0)-8);v.play()};$('#previewEnd').onclick=()=>{let v=$('#source');v.currentTime=Math.max(0,(p.end||0)-30);v.play()};$('#render').onclick=async()=>{let preparingView;try{let d={id:r.id};for(let k of ['start','end','date','passage','title']){let value=$('#'+k).value;d[k]=['start','end'].includes(k)&&value===stamp(p[k])?p[k]:k==='date'?storedDate(value):value;}$('#render').disabled=true;$('#notice').textContent='Making quiet and louder audio samples… This may take a few minutes.';if(typeof audioView!=='undefined'&&audioView){preparingView=audioView;preparingView.testing=true;audioBusy(preparingView.row)}if(typeof workflowPending==='function')workflowPending('audio');if(typeof workflowGo==='function')workflowGo('audio');await post('/api/audio-tests',d);if(typeof reviewDirty!=='undefined')reviewDirty=false;$('#notice').textContent='Making your audio tests…';if(typeof workflowPending==='function')workflowPending('audio');await refresh()}catch(e){$('#notice').textContent=e.message;$('#render').disabled=false;if(typeof workflowPending==='function')workflowPending(null);if(typeof workflowGo==='function')workflowGo('review')}finally{if(preparingView){preparingView.testing=false;if(typeof audioView!=='undefined'&&audioView===preparingView)audioBusy(preparingView.row)}}};if(typeof audioReviewMount==='function')audioReviewMount(r,()=>{let d={id:r.id};for(let k of ['start','end','date','passage','title']){let value=$('#'+k).value;d[k]=['start','end'].includes(k)&&value===stamp(p[k])?p[k]:k==='date'?storedDate(value):value;}return d});}if(typeof exportPaint==='function')exportPaint(r);}
-let reportedSelection;
+if(p){for(const key of ['start','end','date','passage','title'])$('#'+key).oninput=()=>{if(typeof reviewDirty!=='undefined')reviewDirty=true;if(typeof workflowPaint==='function')workflowPaint(r)};$('#review-back').onclick=()=>{if(typeof workflowGo==='function')workflowGo('source')};bindClipControls(p);$('#render').onclick=async()=>{let preparingView;try{let d={id:r.id};for(let k of ['start','end','date','passage','title']){let value=$('#'+k).value;d[k]=['start','end'].includes(k)&&value===stamp(p[k])?p[k]:k==='date'?storedDate(value):value;}$('#render').disabled=true;$('#notice').textContent='Making quiet and louder audio samples… This may take a few minutes.';if(typeof audioView!=='undefined'&&audioView){preparingView=audioView;preparingView.testing=true;audioBusy(preparingView.row)}if(typeof workflowPending==='function')workflowPending('audio');if(typeof workflowGo==='function')workflowGo('audio');await post('/api/audio-tests',d);if(typeof reviewDirty!=='undefined')reviewDirty=false;$('#notice').textContent='Making your audio tests…';if(typeof workflowPending==='function')workflowPending('audio');await refresh()}catch(e){$('#notice').textContent=e.message;$('#render').disabled=false;if(typeof workflowPending==='function')workflowPending(null);if(typeof workflowGo==='function')workflowGo('review')}finally{if(preparingView){preparingView.testing=false;if(typeof audioView!=='undefined'&&audioView===preparingView)audioBusy(preparingView.row)}}};if(typeof audioReviewMount==='function')audioReviewMount(r,()=>{let d={id:r.id};for(let k of ['start','end','date','passage','title']){let value=$('#'+k).value;d[k]=['start','end'].includes(k)&&value===stamp(p[k])?p[k]:k==='date'?storedDate(value):value;}return d});}if(typeof exportPaint==='function')exportPaint(r);}
+let reportedSelection,refreshVersion=0;
 async function reportSelection(){if(reportedSelection===selected)return;const id=selected;await post('/api/selection',{id});reportedSelection=id;}
-async function refresh(){try{rows=await(await fetch('/api/jobs')).json();if(typeof libraryPaint==='function')libraryPaint();let historyKey=rows.map(x=>x.id+(x.plan?.date||'')).join('|');if($('#history').dataset.key!==historyKey){$('#history').innerHTML='<option value="">Choose a prepared service…</option>'+rows.map(x=>`<option value="${esc(x.id)}">${esc(ukDate(x.plan?.date)||x.id)}${x.plan?.title?' — '+esc(x.plan.title):''}</option>`).join('');$('#history').dataset.key=historyKey}let r=rows.find(x=>x.id===selected);if(!r){selected=null;await reportSelection();$('#history').value='';currentStatus=null;lastKey='';parkExports();$('#jobs').innerHTML='';if(typeof workflowReset==='function')workflowReset();return;}selected=r.id;await reportSelection();$('#history').value=r.id;currentStatus=r.status;progressReceived=Date.now();if(currentStatus.active==null){let s=currentStatus;s.active=!['Finished','Error','Needs information','Choose audio'].includes(s.stage);s.elapsed_seconds=s.active&&s.updated?Math.max(0,Date.now()/1000-s.updated):0;let match=s.detail?.match(/(\d+)%/);s.percent=match?Number(match[1]):s.stage==='Finished'?100:null;s.eta_seconds=s.active&&s.percent>=2?s.elapsed_seconds*(100-s.percent)/s.percent:null;}let key=r.id+Boolean(r.plan)+Boolean(r.podcast)+r.finished+Boolean(r.processed)+Boolean(r.preview)+(r.preview_version||'');if(key!==lastKey){show(r);lastKey=key}else{$('#stage').textContent=r.status.stage;$('#detail').textContent=r.status.detail}if(typeof audioReviewUpdate==='function')audioReviewUpdate(r);if(typeof workflowSync==='function')workflowSync(r);paintProgress()}catch(e){$('#notice').textContent='Connection interrupted. Reopen the app to reconnect.'}}
-$('#change-service').onclick=()=>{sourceMode('saved');if(typeof workflowGo==='function')workflowGo('source')};if(typeof workflowPaint==='function')workflowPaint(null);refresh();setInterval(refresh,4000);
+function updateHistory(){
+ const history=$('#history');
+ const key=JSON.stringify(rows.map(x=>[x.id,x.plan?.date,x.plan?.title,x.plan?.passage,x.status?.stage]));
+ if(history.dataset.key===key)return;
+ paintMatches();
+ history.innerHTML='<option value="">Choose a prepared service…</option>'+rows.map(x=>
+   `<option value="${esc(x.id)}">${esc(ukDate(x.plan?.date)||x.id)}${x.plan?.title?' — '+esc(x.plan.title):''}</option>`
+ ).join('');
+ history.dataset.key=key;
+}
+async function refresh(){
+ const version=++refreshVersion;
+ try{
+  const response=await fetch('/api/jobs');
+  if(response.ok===false)throw Error('Unable to load services');
+  const jobs=await response.json();
+  if(version!==refreshVersion)return;
+  rows=jobs;
+  if($('#notice').dataset.connection==='lost'){
+   $('#notice').textContent='';
+   delete $('#notice').dataset.connection;
+  }
+  if(typeof libraryPaint==='function')libraryPaint();
+  updateHistory();
+  const r=rows.find(x=>x.id===selected);
+  if(!r)selected=null;
+  await reportSelection();
+  if(version!==refreshVersion)return;
+  $('#history').value=selected||'';
+  if(!r){
+   currentStatus=null;
+   lastKey='';
+   parkExports();
+   $('#jobs').innerHTML='';
+   if(typeof workflowReset==='function')workflowReset();
+   return;
+  }
+  currentStatus=r.status;
+  progressReceived=Date.now();
+  if(currentStatus.active==null){
+   const s=currentStatus;
+   s.active=!['Finished','Error','Needs information','Choose audio'].includes(s.stage);
+   s.elapsed_seconds=s.active&&s.updated?Math.max(0,Date.now()/1000-s.updated):0;
+   const match=s.detail?.match(/(\d+)%/);
+   s.percent=match?Number(match[1]):s.stage==='Finished'?100:null;
+   s.eta_seconds=s.active&&s.percent>=2?s.elapsed_seconds*(100-s.percent)/s.percent:null;
+  }
+  const key=r.id+Boolean(r.plan)+Boolean(r.podcast)+r.finished+Boolean(r.processed)+Boolean(r.preview)+(r.preview_version||'');
+  if(key!==lastKey){
+   show(r);
+   lastKey=key;
+  }else{
+   $('#stage').textContent=r.status.stage;
+   $('#detail').textContent=r.status.detail;
+  }
+  if(typeof audioReviewUpdate==='function')audioReviewUpdate(r);
+  if(typeof workflowSync==='function')workflowSync(r);
+  paintProgress();
+ }catch(e){
+  if(version!==refreshVersion)return;
+  $('#notice').dataset.connection='lost';
+  $('#notice').textContent='Connection interrupted. Retrying automatically…';
+  console.error(e);
+ }
+}
+$('#change-service').onclick=()=>{sourceMode('saved');if(typeof workflowGo==='function')workflowGo('source')};if(typeof workflowPaint==='function')workflowPaint(null);refresh();
+// Keep processing feedback live, but avoid library scans in background tabs.
+let lastPoll=Date.now(),polling=false;
+async function pollJobs(){
+ if(polling||document.hidden)return;
+ polling=true;
+ try{await refresh()}finally{
+  polling=false;
+  lastPoll=Date.now();
+ }
+}
+document.addEventListener?.('visibilitychange',pollJobs);
+setInterval(()=>{
+ const active=rows.some(r=>r.status?.active||r.audio_busy);
+ if(active||$('#notice').dataset.connection==='lost'||Date.now()-lastPoll>=19000)return pollJobs();
+},4000);
 </script></html>
