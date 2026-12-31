@@ -28,3 +28,11 @@ Preparing a new service replaces the source form with an explanation and visible
 ## Validation
 
 The Deno checks exercise the shipped form and workflow logic, including explicit export confirmation, review-first routing, optional adjustment, one visible stage, return paths, completed files, precision and UK dates. The Python suite covers media generation and the server, including interrupted-status projection. Firefox walkthroughs cover new/saved entry, review, audio, optional adjustment, export confirmation, completed downloads and clearing/reselecting a service. The walkthrough does not start a new full production export.
+
+## Service and clip controls
+
+Press Enter in the YouTube field or choose **Check resolutions**. Changing the link or browser invalidates the previous choices. Saved services can be filtered by title, passage, date or video ID. Searching leaves the selected job unchanged.
+
+Use **Set start here** or **Set end here** to pause the recording and copy the playhead time to millisecond precision. The preview buttons follow the edited fields, starting eight seconds before the reading or thirty seconds before the ending. Untouched fields keep the original analysis precision.
+
+The visible workspace checks for jobs every twenty seconds when idle and every four seconds while processing. Background tabs suspend these checks and refresh when brought forward. Processing continues on the local server.

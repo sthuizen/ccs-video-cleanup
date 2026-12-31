@@ -45,8 +45,8 @@ candidate remains an unpublished draft. This source sync does not rebuild or pro
 
 The current source interface follows four stages. Published installer guides may show earlier button labels.
 
-1. **Choose service.** Use **New service** to paste the completed service’s YouTube URL, check resolutions and choose **Download and find the sermon**. Use **Open saved service** to return to an existing job.
-2. **Check clip.** Play near the proposed reading and ending, check the cut points, date (DD/MM/YYYY), Bible passage and intro title, then choose **Confirm details and continue to audio**.
+1. **Choose service.** Use **New service** to paste the completed service’s YouTube URL, check resolutions and choose **Download and find the sermon**. Use **Saved services** to search by title, passage or date and reopen a job.
+2. **Check clip.** Play near the proposed reading and ending. Use **Set start here** and **Set end here** to capture the current playback position, or edit the times directly. Check the cut points, date (DD/MM/YYYY), Bible passage and intro title, then choose **Confirm details and continue to audio**.
 3. **Choose audio.** Listen to quiet and louder speech in **Balanced cleanup** (Default), **Natural voice** and **Stronger cleanup**. Continue with your preferred version. **Adjust this version** opens optional controls within this stage; recreate and listen to a test before continuing with an adjustment.
 4. **Create & download.** Check the chosen audio, select video for YouTube, audio for Spotify, or both, then choose **Create**. When processing finishes, preview and download the finished files. Upload them manually to the appropriate platform.
 
